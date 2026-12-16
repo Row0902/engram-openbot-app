@@ -8,9 +8,15 @@
   "iconUrl": null,
   "version": "1.0.0",
   "prompts": [
-    { "id": "prompt-recall", "text": "Search Engram for what you already know about my current projects before we start." },
+    {
+      "id": "prompt-recall",
+      "text": "Search Engram for what you already know about my current projects before we start."
+    },
     { "id": "prompt-save", "text": "Save to Engram that I prefer short status updates with open questions first." },
-    { "id": "prompt-clean", "text": "List the Engram memories about the old office and delete the ones that are out of date." }
+    {
+      "id": "prompt-clean",
+      "text": "List the Engram memories about the old office and delete the ones that are out of date."
+    }
   ],
   "apps": [
     {
