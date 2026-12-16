@@ -1,4 +1,4 @@
-import { chmodSync, existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { delimiter, join } from "node:path";
 import { DEFAULT_VERSION, fetchVerifiedBinary, type FetchLike } from "./download.ts";
@@ -28,15 +28,37 @@ function findOnPath(binaryName: string, env: Record<string, string | undefined>)
   return null;
 }
 
-function writeAtomically(target: string, bytes: Uint8Array): void {
+type Rename = (from: string, to: string) => void;
+
+function isInstalledFile(target: string): boolean {
+  try {
+    return statSync(target).isFile();
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Writes `bytes` to `target` through a sibling temp file. When the final rename
+ * fails because a peer launcher already installed the same verified binary
+ * (Windows refuses to rename onto a running image), the peer's file is accepted
+ * and the temp file is discarded.
+ */
+export function writeAtomically(target: string, bytes: Uint8Array, rename: Rename = renameSync): void {
   mkdirSync(join(target, ".."), { recursive: true });
   const temp = `${target}.${process.pid}.tmp`;
   try {
     writeFileSync(temp, bytes, { mode: 0o755 });
     chmodSync(temp, 0o755);
-    renameSync(temp, target);
   } catch (cause) {
     rmSync(temp, { force: true });
+    throw cause;
+  }
+  try {
+    rename(temp, target);
+  } catch (cause) {
+    rmSync(temp, { force: true });
+    if (isInstalledFile(target)) return;
     throw cause;
   }
 }
