@@ -1,42 +1,49 @@
-# Engram for OpenBot
+# Engram for OpenBot: one persistent memory for every agent
 
-**One persistent memory for every OpenBot agent, stored on the machine that runs them.**
+Engram gives your OpenBot agents a long-term memory they share. Agents save decisions,
+preferences and facts, then recall them in later conversations and across agents — stored in your
+own Engram store on the machine that runs the agents. This repository holds the OpenBot
+marketplace app (`engram-openbot`) that installs and runs it with nothing to set up by hand.
 
-Engram gives your agents a long-term memory they share: they save decisions, preferences and
-facts, then recall them in later conversations and across agents. The memory stays in your own
-Engram store (`~/.engram/engram.db`), and the launcher installs itself: on first launch it
-downloads the pinned Engram release, verifies its checksum and starts Engram's MCP server over
-stdio. No manual setup on the server.
+## Quick path
 
-## Quick start
+1. In OpenBot, install the **Engram** app from the Marketplace (listing:
+   `marketplace/plugin-catalog/plugins/engram/plugin.json`), or run the same launcher yourself:
 
-**In OpenBot** — install the **Engram** app from the Marketplace. Its listing lives at
-`marketplace/plugin-catalog/plugins/engram/plugin.json` and launches `bunx engram-openbot`.
-Then open each agent's settings and set **Memory → Off**: OpenBot's memory-off prompt tells the
-agent to save and search through the connected memory app instead.
+   ```bash
+   bunx engram-openbot
+   ```
 
-**From a terminal** — the same launcher OpenBot runs:
+2. In each agent's settings set **Memory → Off**. OpenBot's memory-off prompt then tells the agent
+   to save and search through the connected memory app instead of its built-in memory.
 
-```bash
-bunx engram-openbot
-```
+3. Verify: save a preference in one conversation, then ask a different agent to search for it.
 
-The first run downloads Engram `3.7.2` for the host platform, verifies it against the release's
-`checksums.txt`, caches it under `~/.engram/bin`, and serves the MCP protocol on stdio. Needs
-`bunx` on `PATH`; nothing else to install.
+Expected on the first run: Engram `3.7.2` is downloaded for the host platform from GitHub
+Releases, verified against the release's `checksums.txt`, cached under `~/.engram/bin`, and
+Engram's MCP server answers over stdio. Needs `bunx` on `PATH`; nothing else to install.
 
-Try it with an agent: save a preference in one conversation, then ask a different agent to
-search for it.
+## Details
 
-## Docs
-
-| Page | What it covers |
+| Topic | Decision |
 | :--- | :--- |
-| [docs/how-it-works.md](docs/how-it-works.md) | Resolution order, checksum verification, cache, env vars, exit codes |
-| [docs/openbot.md](docs/openbot.md) | The OpenBot listing, self-hosted server setup, replacing OpenBot memory |
-| [docs/development.md](docs/development.md) | Gates, tests, release with Cutver, and the engineering contract |
+| What it is | One OpenBot MCP app: a stdio server launched by `bunx engram-openbot`, plus its marketplace listing. |
+| Where memory lives | Engram's own store (`~/.engram/engram.db`), shared by every agent on the host. |
+| Pinned version | Engram `3.7.2`, verified by SHA-256 against the release's `checksums.txt` before it runs. |
+| Replace OpenBot memory | `Memory → Off` per agent; Engram's tools are namespaced `mcp__engram__mem_*`. |
+| Self-hosted server | MCP runs on the host container; an existing `engram` on `PATH` is used without downloading. |
+| Deeper reference | [how it works](docs/how-it-works.md), [OpenBot integration](docs/openbot.md), [development](docs/development.md). |
 
-## Links
+## Checklist
+
+- [ ] `bunx engram-openbot` starts and answers MCP with `serverInfo: engram 3.7.2`.
+- [ ] An agent with **Memory → Off** saves a fact and another agent recalls it.
+- [ ] In OpenBot you see the **Engram** app installed from the Marketplace listing.
+
+## Next step
+
+Install the app, turn off built-in memory per agent, and read [docs/how-it-works.md](docs/how-it-works.md)
+when you need the reference (resolution order, environment variables, failure behavior).
 
 - Engram: <https://github.com/Gentleman-Programming/engram>
 - OpenBot: <https://github.com/openbot-hub/openbot>
