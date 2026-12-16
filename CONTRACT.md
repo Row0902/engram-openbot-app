@@ -33,7 +33,7 @@ Every declaration ships with its check, in the same change. A clause a machine c
 | Limit | Value | Level | Where it is checked |
 | :--- | :--- | :--- | :--- |
 | Lines per source file (`src/`, `test/`) | 200 | **Enforced** | `test/limits.test.ts` |
-| Lines per root markdown page | 200 | **Enforced** | `test/limits.test.ts` |
+| Lines per markdown page (`*.md` at root, `docs/**`) | 200 | **Enforced** | `test/limits.test.ts` |
 | Lines per function | 40 | **Judgement** | review — no analyzer wired |
 | Nesting depth | 3 | **Judgement** | review — no analyzer wired |
 | Runtime dependencies | 0 | **Enforced** | `test/package-surface.test.ts` |
@@ -114,9 +114,9 @@ irreversible scan found: `src/download.ts` (network reads), `src/binary.ts` (wri
 
 ## 🧭 Pillar VI — Documentation
 
-- Same change: a new or changed surface ships its `README.md` row and a worked example.
-- An example in `README.md` is a transcript of a run command or it is a claim; commands name the pinned tool versions.
-- The root markdown ceiling is 200 lines; a page that must exceed it is exempted by name with its reason in the limits table, never silently.
+- Same change: a new or changed surface ships its documentation row and a worked example. `README.md` is the app presentation and quick start only; reference and development material lives under `docs/`.
+- An example in a page is a transcript of a run command or it is a claim; commands name the pinned tool versions.
+- The markdown ceiling is 200 lines for every root page and every page under `docs/`; a page that must exceed it is exempted by name with its reason in the limits table, never silently.
 - Privacy: no page names a secret, a token, or a private host path.
 
 ---

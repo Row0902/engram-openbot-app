@@ -1,0 +1,53 @@
+# OpenBot integration
+
+OpenBot apps are MCP servers plus a catalog listing. This repository holds the listing for Engram
+at `marketplace/plugin-catalog/plugins/engram/plugin.json`: category `productivity`, one stdio app
+that runs `bunx engram-openbot`, `skills: []`, no `workingDirectory`, no secrets and no auth flow.
+
+## Install on a host
+
+The app runs on the host that runs the agents — the machine or container where OpenBot executes
+MCP servers. Nothing is installed on the phone or on other clients: they only talk to the host.
+
+Install the **Engram** app from the Marketplace once the listing is in the catalog your OpenBot
+build reads. The host needs `bunx` on `PATH`; the first launch downloads and verifies the pinned
+Engram release (see [how-it-works.md](how-it-works.md)).
+
+## Make Engram the only memory
+
+OpenBot's built-in memory is per agent. Open the agent's settings and set **Memory → Off**.
+OpenBot's memory-off prompt then tells the agent that built-in memory does not work and to save
+and search through the connected MCP memory app instead. Engram's tools are namespaced by the MCP
+server (`mcp__engram__mem_*`), so they never collide with the built-in names.
+
+## Self-hosted server
+
+On a self-hosted OpenBot server the host container runs the agents, so the MCP stdio process runs
+there too. If the image already has Engram on `PATH` (for example `/data/.local/bin/engram`), the
+launcher uses it and skips the download; the store lives in the container's data volume
+(`/data/.engram/engram.db`). Ensure the process user can write to that directory.
+
+OpenBot addresses agents' workspaces under the home directory, so Engram needs an explicit
+project: the launcher's default `ENGRAM_PROJECT=openbot` gives every agent one shared project. Set
+`ENGRAM_PROJECT` (or pass `--project`) in the MCP server entry to separate memories per project.
+
+The server may also expose manual MCP server rows (`projection_mcp_servers`). A manual stdio row
+pointing at the installed binary (for example `/data/.local/bin/engram` with args
+`mcp --project openbot`) works independently of the Marketplace listing; the listing adds the
+discoverable app, its prompts, and the install path.
+
+## Submitting the listing upstream
+
+The catalog lives in `openbot-hub/openbot` under `marketplace/plugin-catalog/`. To add or refresh
+this listing:
+
+1. Copy `marketplace/plugin-catalog/plugins/engram/plugin.json` into
+   `marketplace/plugin-catalog/plugins/engram/plugin.json` of `openbot-hub/openbot`.
+2. Add `"engram"` to the `order` array of `marketplace/plugin-catalog/catalog.json` and refresh
+   `updatedAt`.
+3. Run the catalog build and checks from `CONTRIBUTING.md`:
+   `bun run marketplace:build:plugins`, `bun run marketplace:build:plugins -- --check`,
+   `bun run test:plugin-catalog`. Commit the generated catalog outputs with the listing.
+4. Open the pull request, sign the OpenBot CLA (PDF from `openbot.run/cla`, sent to
+   `licenses@openbot.run` with the GitHub login and the PR link), and wait for a maintainer to
+   approve CI on the fork.

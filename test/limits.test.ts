@@ -24,6 +24,16 @@ function rootMarkdown(): string[] {
     .map((entry) => join(ROOT, entry.name));
 }
 
+function walkMarkdown(dir: string): string[] {
+  const results: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) results.push(...walkMarkdown(full));
+    else if (entry.isFile() && entry.name.endsWith(".md")) results.push(full);
+  }
+  return results;
+}
+
 function lineCount(file: string): number {
   const text = readFileSync(file, "utf8");
   if (text.length === 0) return 0;
@@ -36,11 +46,13 @@ describe("file line limits", () => {
     ...walkTs(join(ROOT, "src")),
     ...walkTs(join(ROOT, "test")),
     ...rootMarkdown(),
+    ...walkMarkdown(join(ROOT, "docs")),
   ];
 
   test("the walk found source, test and markdown files", () => {
     expect(files.length).toBeGreaterThan(0);
     expect(files.some((file) => file.endsWith(".md"))).toBe(true);
+    expect(files.some((file) => file.includes(`${join(ROOT, "docs")}`))).toBe(true);
     expect(files.some((file) => file.includes(`${join(ROOT, "src")}`))).toBe(true);
   });
 
