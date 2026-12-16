@@ -1,0 +1,26 @@
+{
+  "name": "engram-openbot",
+  "version": "0.1.0",
+  "description": "OpenBot MCP app launcher for Engram: resolves the pinned Engram binary, verifies it, and runs its stdio MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "engram-openbot": "./src/cli.ts"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "bun": ">=1.4.0"
+  }
+}
