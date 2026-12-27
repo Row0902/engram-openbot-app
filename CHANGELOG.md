@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com).
 
+## v0.2.1 — 2026-12-27
+
+### 📚 Documentation
+- **readme**: keep README focused on showcase and move setup details to docs ([49f7647](https://github.com/Row0902/engram-openbot-app/commit/49f76477d50223997c649dbb7dab045af8d17dc3)) by @Row0902
+- **readme**: convert exposed URLs into Markdown hyperlinks ([b9360f3](https://github.com/Row0902/engram-openbot-app/commit/b9360f3069e9cc386cc6b86237c1b15f1a66d5fd)) by @Row0902
+
+### 🛠️ Maintenance
+- **release**: draft notes for v0.2.1 ([3099c51](https://github.com/Row0902/engram-openbot-app/commit/3099c51e96e3a3f1cba82cadddadd08104607573)) by @cutver-release[bot]
+- **pkg**: normalize repository URL, bin path, and executable modes ([e3a4941](https://github.com/Row0902/engram-openbot-app/commit/e3a4941f8d37860b88ebd84e9fca5a2869df0966)) by @Row0902
+
+### 👥 Contributors
+@Row0902
+
+[Compare v0.2.0...v0.2.1](https://github.com/Row0902/engram-openbot-app/compare/v0.2.0...v0.2.1)
 ## v0.2.0 — 2026-12-27
 
 ### ✨ Features
