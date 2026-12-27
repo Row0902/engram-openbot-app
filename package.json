@@ -5,11 +5,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Row0902/engram-openbot-app.git"
+    "url": "git+https://github.com/Row0902/engram-openbot-app.git"
   },
   "type": "module",
   "bin": {
-    "engram-openbot": "./src/cli.ts"
+    "engram-openbot": "src/cli.ts"
   },
   "files": [
     "src",
