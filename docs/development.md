@@ -8,7 +8,7 @@ canonical specification; this page is the working quick reference.
 
 - Bun `1.4.4` with TypeScript `7.0.2` in strict mode (`bun check` runs the type gate).
 - Runtime dependencies: none. Dev dependencies: `@types/bun`, `typescript`.
-- Cutver `2.0.0` for releases.
+- Cutver `2.3.0` for releases.
 
 ## Gates
 
@@ -44,7 +44,9 @@ fixtures are built in memory, and every test that writes uses its own `mkdtemp` 
 ## Release
 
 Pinned Engram version changes are a one-line edit in `src/download.ts` plus the pin assertion in
-`test/plugin-listing.test.ts`. Package releases use Cutver in two phases:
+`test/plugin-listing.test.ts`. Package releases run either through the rolling Release PR workflow
+(`.github/workflows/release-pr.yml`, branch `cutver/release-main`, powered by `cutver/release-pr@v1`)
+or locally with Cutver in two phases:
 
 ```bash
 cutver release bump --defer-publish

@@ -9,7 +9,7 @@
 | Field | Value |
 | :--- | :--- |
 | Profile | TypeScript (Bun runtime, `verbatimModuleSyntax`, `erasableSyntaxOnly`, type gate only) |
-| Toolchain observed | Bun 1.4.4, TypeScript 7.0.2 (`bunx tsc --version`), Cutver 2.0.0, git 2.56.0 |
+| Toolchain observed | Bun 1.4.4, TypeScript 7.0.2 (`bunx tsc --version`), Cutver 2.3.0, git 2.56.0 |
 | Reconciled against | `package.json`, `tsconfig.json`, `bun.lock`, `cutver.toml` |
 | Revisit when | Bun's major changes the test or type-check command, or `cutver` changes the manifest it bumps |
 
