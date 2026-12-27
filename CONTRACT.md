@@ -38,7 +38,7 @@ Every declaration ships with its check, in the same change. A clause a machine c
 | Nesting depth | 3 | **Judgement** | review — no analyzer wired |
 | Runtime dependencies | 0 | **Enforced** | `test/package-surface.test.ts` |
 | Published files exist | every `files[]` entry | **Enforced** | `test/package-surface.test.ts` |
-| Pinned Engram release | 3.7.2 | **Enforced** | `test/plugin-listing.test.ts` |
+| Pinned Engram release | 3.9.0 | **Enforced** | `test/plugin-listing.test.ts` |
 | Listing fields valid against OpenBot `validatePlugin` | all required keys | **Enforced** | `test/plugin-listing.test.ts` |
 | Lines per change | 300–400 | **Target** | the change states its slice boundary |
 

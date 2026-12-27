@@ -1,8 +1,8 @@
 # Engram for OpenBot: one persistent memory for every agent
 
 Engram gives your OpenBot agents a long-term memory they share. Agents save decisions,
-preferences and facts, then recall them in later conversations and across agents — stored in your
-own Engram store on the machine that runs the agents. This repository holds the OpenBot
+preferences and facts, then recall them in later conversations and across agents. Data stays in
+your own Engram store on the machine that runs the agents. This repository holds the OpenBot
 marketplace app (`engram-openbot`) that installs and runs it with nothing to set up by hand.
 
 ## Quick path
@@ -19,7 +19,7 @@ marketplace app (`engram-openbot`) that installs and runs it with nothing to set
 
 3. Verify: save a preference in one conversation, then ask a different agent to search for it.
 
-Expected on the first run: Engram `3.7.2` is downloaded for the host platform from GitHub
+Expected on the first run: Engram `3.9.0` is downloaded for the host platform from GitHub
 Releases, verified against the release's `checksums.txt`, cached under `~/.engram/bin`, and
 Engram's MCP server answers over stdio. Needs `bunx` on `PATH`; nothing else to install.
 
@@ -29,14 +29,14 @@ Engram's MCP server answers over stdio. Needs `bunx` on `PATH`; nothing else to 
 | :--- | :--- |
 | What it is | One OpenBot MCP app: a stdio server launched by `bunx engram-openbot`, plus its marketplace listing. |
 | Where memory lives | Engram's own store (`~/.engram/engram.db`), shared by every agent on the host. |
-| Pinned version | Engram `3.7.2`, verified by SHA-256 against the release's `checksums.txt` before it runs. |
+| Pinned version | Engram `3.9.0`, verified by SHA-256 against the release's `checksums.txt` before it runs. |
 | Replace OpenBot memory | `Memory → Off` per agent; Engram's tools are namespaced `mcp__engram__mem_*`. |
 | Self-hosted server | MCP runs on the host container; an existing `engram` on `PATH` is used without downloading. |
 | Deeper reference | [how it works](docs/how-it-works.md), [OpenBot integration](docs/openbot.md), [development](docs/development.md). |
 
 ## Checklist
 
-- [ ] `bunx engram-openbot` starts and answers MCP with `serverInfo: engram 3.7.2`.
+- [ ] `bunx engram-openbot` starts and answers MCP with `serverInfo: engram 3.9.0`.
 - [ ] An agent with **Memory → Off** saves a fact and another agent recalls it.
 - [ ] In OpenBot you see the **Engram** app installed from the Marketplace listing.
 

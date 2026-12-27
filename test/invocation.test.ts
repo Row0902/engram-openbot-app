@@ -25,4 +25,15 @@ describe("buildInvocation", () => {
     expect(result.env["ENGRAM_PROJECT"]).toBeUndefined();
     expect(result.args).toEqual(["mcp", "--project", "x", "--tools=agent"]);
   });
+
+  test("explicit --tools=core is passed through", () => {
+    const result = buildInvocation(["--tools=core"], {});
+    expect(result.args).toEqual(["mcp", "--tools=core"]);
+  });
+
+  test("ENGRAM_PROFILE=core is forwarded without changing default --tools=agent", () => {
+    const result = buildInvocation([], { ENGRAM_PROFILE: "core" });
+    expect(result.args).toEqual(["mcp", "--tools=agent"]);
+    expect(result.env["ENGRAM_PROFILE"]).toBe("core");
+  });
 });

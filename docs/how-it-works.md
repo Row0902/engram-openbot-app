@@ -13,6 +13,16 @@ With no arguments the launcher runs `engram mcp --tools=agent`. Any arguments yo
 bunx engram-openbot --tools=all --project openbot
 ```
 
+Engram `3.8.0+` also provides a 6-tool `core` profile (`mem_context`, `mem_search`,
+`mem_get_observation`, `mem_timeline`, `mem_save`, `mem_update`). The launcher keeps
+`--tools=agent` as its default, so you can opt into `core` in two ways: pass `--tools=core` on
+the command line, or set `ENGRAM_PROFILE=core` in the inherited environment (Engram `3.8.0+`
+narrows an empty or `agent` tools filter to `core` when `ENGRAM_PROFILE=core` is set).
+
+```bash
+ENGRAM_PROFILE=core bunx engram-openbot
+```
+
 `ENGRAM_PROJECT` defaults to `openbot` only when neither the variable nor a `--project` argument
 names a project. OpenBot agents run with a workspace under the home directory, where Engram
 requires an explicit project, so this default is what makes the shared store work without a
@@ -26,16 +36,16 @@ requires an explicit project, so this default is what makes the shared store wor
 4. Otherwise the pinned release asset is downloaded from GitHub Releases, verified, extracted and
    installed into the cache.
 
-The pinned release is `3.7.2` (`DEFAULT_VERSION` in `src/download.ts`); `ENGRAM_VERSION` overrides
+The pinned release is `3.9.0` (`DEFAULT_VERSION` in `src/download.ts`); `ENGRAM_VERSION` overrides
 it for a single run. The cache root is `~/.engram/bin` (`ENGRAM_CACHE_DIR` overrides it).
 
 ## Verification and failure behavior
 
 The downloaded archive is checked against the SHA-256 listed in that same release's
 `checksums.txt` before anything is written. A missing checksum, a mismatch, an HTTP error or an
-unreadable archive aborts with a typed error — `ENGRAM_UNSUPPORTED_PLATFORM`,
+unreadable archive aborts with a typed error (`ENGRAM_UNSUPPORTED_PLATFORM`,
 `ENGRAM_DOWNLOAD_FAILED`, `ENGRAM_CHECKSUM_MISSING`, `ENGRAM_CHECKSUM_MISMATCH`,
-`ENGRAM_ARCHIVE_FORMAT` — and leaves the cache as it was. The binary is written through a sibling
+`ENGRAM_ARCHIVE_FORMAT`) and leaves the cache as it was. The binary is written through a sibling
 temp file and renamed into place; if a peer launcher already installed the same verified binary
 and the rename fails (Windows refuses to rename onto a running image), the peer's file is
 accepted.
@@ -45,12 +55,15 @@ accepted.
 | Variable | Default | Meaning |
 | :--- | :--- | :--- |
 | `ENGRAM_BIN` | unset | Engram executable to use; trusted as-is. |
-| `ENGRAM_VERSION` | `3.7.2` | Pinned release to cache or download. |
+| `ENGRAM_VERSION` | `3.9.0` | Pinned release to cache or download. |
 | `ENGRAM_PROJECT` | `openbot` | Project passed to Engram when unset and no `--project` is given. |
+| `ENGRAM_PROFILE` | unset | Passed through unchanged; in Engram `3.8.0+`, `core` narrows default `agent` to the 6-tool profile. |
 | `ENGRAM_CACHE_DIR` | `~/.engram/bin` | Cache root for downloaded binaries. |
 | `ENGRAM_DATA_DIR` | Engram default | Passed through to Engram unchanged. |
 
-The full inherited environment is forwarded to `engram mcp`.
+The full inherited environment is forwarded to `engram mcp`. Engram `3.9.0` also fixes a Windows
+regression from `3.8.0` where `ENGRAM_DATA_DIR` paths with forward slashes, mixed separators, or
+`..` failed to open, and strips nested `<private>...</private>` tags.
 
 ## Process surface
 

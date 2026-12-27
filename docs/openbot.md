@@ -2,12 +2,13 @@
 
 OpenBot apps are MCP servers plus a catalog listing. This repository holds the listing for Engram
 at `marketplace/plugin-catalog/plugins/engram/plugin.json`: category `productivity`, one stdio app
-that runs `bunx engram-openbot`, `skills: []`, no `workingDirectory`, no secrets and no auth flow.
+that runs `bunx engram-openbot`, `skills: []`, and no `workingDirectory`, secrets, or auth flow.
 
 ## Install on a host
 
-The app runs on the host that runs the agents — the machine or container where OpenBot executes
-MCP servers. Nothing is installed on the phone or on other clients: they only talk to the host.
+The app runs on the host that runs the agents: the machine or container where OpenBot executes
+MCP servers. Nothing is installed on the phone or on other clients, because they only talk to the
+host.
 
 Install the **Engram** app from the Marketplace once the listing is in the catalog your OpenBot
 build reads. The host needs `bunx` on `PATH`; the first launch downloads and verifies the pinned
@@ -35,6 +36,20 @@ The server may also expose manual MCP server rows (`projection_mcp_servers`). A 
 pointing at the installed binary (for example `/data/.local/bin/engram` with args
 `mcp --project openbot`) works independently of the Marketplace listing; the listing adds the
 discoverable app, its prompts, and the install path.
+
+## Tool profile and search behavior
+
+By default the launcher runs `engram mcp --tools=agent`. If you want a smaller tool schema sent on
+each turn, set `ENGRAM_PROFILE=core` in the MCP server environment or pass `--tools=core`. In
+Engram `3.8.0+`, `ENGRAM_PROFILE=core` narrows the default `agent` filter to 6 tools
+(`mem_context`, `mem_search`, `mem_get_observation`, `mem_timeline`, `mem_save`, `mem_update`)
+without changing the launcher arguments.
+
+In Engram `3.9.0`, `mem_search` defaults to hybrid relevance matching, which improves recall on
+multi-word and cross-language queries. When an agent or prompt needs strict all-term matching, pass
+`match_mode: "all"` to `mem_search`. Engram `3.9.0` also fixes the `3.8.0` Windows regression where
+`ENGRAM_DATA_DIR` with forward slashes, mixed separators, or `..` failed to open, and strips nested
+`<private>...</private>` tags.
 
 ## Submitting the listing upstream
 

@@ -2,7 +2,7 @@ import { extractBinary } from "./archive.ts";
 import { expectedSha256, MissingChecksumError, verifySha256 } from "./checksums.ts";
 import type { ReleaseAsset } from "./platform.ts";
 
-export const DEFAULT_VERSION = "3.7.2";
+export const DEFAULT_VERSION = "3.9.0";
 export const RELEASES_BASE = "https://github.com/Gentleman-Programming/engram/releases/download";
 
 export interface FetchResponse {

@@ -15,7 +15,7 @@ import { resolveEngramBinary, type ResolveOptions } from "../src/binary.ts";
 import { releaseUrl, type FetchLike, type FetchResponse } from "../src/download.ts";
 import { buildTarGz } from "./fixtures.ts";
 
-const VERSION = "3.7.2";
+const VERSION = "3.9.0";
 const BINARY_BYTES = new TextEncoder().encode("#!/bin/sh\necho engram\n");
 const tempDirs: string[] = [];
 

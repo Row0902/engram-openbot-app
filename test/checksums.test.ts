@@ -3,7 +3,7 @@ import { ChecksumMismatchError, expectedSha256, verifySha256 } from "../src/chec
 
 const BINARY = new TextEncoder().encode("archive-bytes");
 const DIGEST = new Bun.CryptoHasher("sha256").update(BINARY).digest("hex");
-const NAME = "engram_3.7.2_linux_amd64.tar.gz";
+const NAME = "engram_3.9.0_linux_amd64.tar.gz";
 
 function errorCode(error: unknown): unknown {
   return error instanceof Error ? Reflect.get(error, "code") : undefined;

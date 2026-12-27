@@ -131,8 +131,8 @@ describe("OpenBot plugin listing", () => {
     expect(/"value"\s*:/u.test(text)).toBe(false);
   });
 
-  test("pinned release version is 3.7.2", () => {
-    expect(DEFAULT_VERSION).toBe("3.7.2");
+  test("pinned release version is 3.9.0", () => {
+    expect(DEFAULT_VERSION).toBe("3.9.0");
   });
 
   test("deploy copies of plugin.json are byte-identical", () => {
