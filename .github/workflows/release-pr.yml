@@ -9,6 +9,14 @@ on:
         description: "Simulate Phase A or Phase B without pushing branches, creating PRs, or tagging"
         type: boolean
         default: false
+      publish_tag:
+        description: "Explicit tag to publish or resume in Phase B (for example v0.2.0)"
+        type: string
+        default: ""
+      publish_commit:
+        description: "Explicit commit SHA to publish or resume (defaults to HEAD)"
+        type: string
+        default: ""
 
 concurrency:
   group: release-pr-${{ github.ref }}
@@ -41,24 +49,52 @@ jobs:
 
       - run: cutver plugin restore
 
-      - run: cutver doctor --check-changelog --check-notes
+      # Check changelog-tag parity AFTER Phase B creates the tag; before Phase B,
+      # a merged Release PR intentionally has the new section in CHANGELOG.md untagged.
+      - run: cutver doctor --check-notes
 
       - run: bun check
 
       - run: bun test
 
       - name: Attest verify gate
-        run: >
-          cutver gate attest verify
-          --commit "${{ github.sha }}"
-          --conclusion success
-          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          --json
+        run: |
+          TARGET_COMMIT="${{ inputs.publish_commit || github.sha }}"
+          cutver gate attest verify \
+            --commit "$TARGET_COMMIT" \
+            --conclusion success \
+            --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --json
 
       - id: release_pr
+        if: ${{ inputs.publish_tag == '' }}
         uses: cutver/release-pr@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           dry-run: ${{ inputs.dry_run || false }}
+
+      - name: Publish explicit release
+        if: ${{ inputs.publish_tag != '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "cutver-release[bot]"
+          git config user.email "cutver-release[bot]@users.noreply.github.com"
+          TARGET_TAG="${{ inputs.publish_tag }}"
+          TARGET_COMMIT="${{ inputs.publish_commit || github.sha }}"
+          NOTES_FILE=".github/releases/${TARGET_TAG}.md"
+          ARGS=(--tag "$TARGET_TAG" --commit "$TARGET_COMMIT" --notes-file "$NOTES_FILE" --json)
+          TAG_TARGET="$(git rev-parse -q --verify "refs/tags/${TARGET_TAG}^{commit}" || true)"
+          if [ "$TAG_TARGET" = "$TARGET_COMMIT" ]; then
+            ARGS+=(--resume)
+          fi
+          if [ "${{ inputs.dry_run || false }}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          cutver release publish "${ARGS[@]}"
+
+      - name: Verify changelog-tag parity after Phase B
+        if: ${{ inputs.dry_run != true && (inputs.publish_tag != '' || steps.release_pr.outputs.phase == 'publish') }}
+        run: cutver doctor --check-changelog --check-notes
