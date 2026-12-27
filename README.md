@@ -8,7 +8,7 @@ marketplace app (`engram-openbot`) that installs and runs it with nothing to set
 ## Quick path
 
 1. In OpenBot, install the **Engram** app from the Marketplace (listing:
-   `marketplace/plugin-catalog/plugins/engram/plugin.json`), or run the same launcher yourself:
+   [`marketplace/plugin-catalog/plugins/engram/plugin.json`](marketplace/plugin-catalog/plugins/engram/plugin.json)), or run the same launcher yourself:
 
    ```bash
    bunx engram-openbot
@@ -71,7 +71,7 @@ returned mcpConfig and remind me to set Memory -> Off in each OpenBot agent.
 Install the app, turn off built-in memory per agent, and read [docs/how-it-works.md](docs/how-it-works.md)
 when you need the reference (resolution order, environment variables, failure behavior).
 
-- Engram: <https://github.com/Gentleman-Programming/engram>
-- OpenBot: <https://github.com/openbot-hub/openbot>
-- Launcher source: <https://github.com/Row0902/engram-openbot-app>
-- npm: <https://www.npmjs.com/package/engram-openbot>
+- [Engram repository](https://github.com/Gentleman-Programming/engram)
+- [OpenBot repository](https://github.com/openbot-hub/openbot)
+- [Launcher source on GitHub](https://github.com/Row0902/engram-openbot-app)
+- [engram-openbot on npm](https://www.npmjs.com/package/engram-openbot)
