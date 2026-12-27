@@ -23,6 +23,32 @@ Expected on the first run: Engram `3.9.0` is downloaded for the host platform fr
 Releases, verified against the release's `checksums.txt`, cached under `~/.engram/bin`, and
 Engram's MCP server answers over stdio. Needs `bunx` on `PATH`; nothing else to install.
 
+## Install before Marketplace approval (or hand to an agent)
+
+Until the OpenBot Marketplace PR is merged, run the bootstrap script to install Bun (only if
+missing), download and verify Engram `3.9.0`, run a live MCP `initialize` probe, and print the
+OpenBot MCP server config without modifying OpenBot:
+
+Linux / macOS:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Row0902/engram-openbot-app/main/scripts/install.sh | bash -s -- --json
+```
+
+Windows (PowerShell):
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Row0902/engram-openbot-app/main/scripts/install.ps1))) --json
+```
+
+Prompt to paste into any coding agent:
+
+```text
+Run the engram-openbot setup script for this OS with --json. Check that ok is true and
+mcp_handshake passes. If any step fails, follow its fix field and re-run once. Then share the
+returned mcpConfig and remind me to set Memory -> Off in each OpenBot agent.
+```
+
 ## Details
 
 | Topic | Decision |

@@ -65,6 +65,25 @@ The full inherited environment is forwarded to `engram mcp`. Engram `3.9.0` also
 regression from `3.8.0` where `ENGRAM_DATA_DIR` paths with forward slashes, mixed separators, or
 `..` failed to open, and strips nested `<private>...</private>` tags.
 
+## Setup command
+
+`engram-openbot setup` verifies the host without modifying OpenBot:
+
+```bash
+bunx engram-openbot setup [--json] [--profile=agent|core] [--project=<name>]
+```
+
+It runs four checks in order: `bun` (runtime available), `engram_binary` (resolved or downloaded
+and SHA-256 verified), `mcp_handshake` (spawns `engram mcp`, sends JSON-RPC `initialize`, checks
+`result.serverInfo`, and terminates the child), and `openbot_handoff` (returns `status:
+"action_required"` with the exact `mcpConfig` to add to OpenBot).
+
+- With `--json`, stdout is a single JSON object `{ ok, pinnedEngramVersion, steps, mcpConfig, nextSteps }`
+  (or `{ ok: false, error: { code, message } }` on `ENGRAM_SETUP_INVALID_ARG`).
+- Exit code is `0` when no step has `status: "fail"`, and `1` otherwise.
+- `scripts/install.sh` and `scripts/install.ps1` only install Bun when `bunx` is missing, then run
+  `bunx engram-openbot@latest setup ...` (`ENGRAM_OPENBOT_SPEC` overrides the package spec).
+
 ## Process surface
 
 stdio is inherited, `SIGINT` and `SIGTERM` are forwarded to the child, and the launcher exits with
