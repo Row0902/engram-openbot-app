@@ -51,6 +51,38 @@ multi-word and cross-language queries. When an agent or prompt needs strict all-
 `ENGRAM_DATA_DIR` with forward slashes, mixed separators, or `..` failed to open, and strips nested
 `<private>...</private>` tags.
 
+## Install before Marketplace approval
+
+Until the OpenBot Marketplace PR is merged, run the bootstrap script to install Bun (only if
+missing), download and verify Engram `3.9.0`, run a live MCP `initialize` probe, and print the
+OpenBot MCP server config without modifying OpenBot:
+
+Linux / macOS:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Row0902/engram-openbot-app/main/scripts/install.sh | bash -s -- --json
+```
+
+Windows (PowerShell):
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Row0902/engram-openbot-app/main/scripts/install.ps1))) --json
+```
+
+Prompt to paste into any coding agent:
+
+```text
+Run the engram-openbot setup script for this OS with --json. Check that ok is true and
+mcp_handshake passes. If any step fails, follow its fix field and re-run once. Then share the
+returned mcpConfig and remind me to set Memory -> Off in each OpenBot agent.
+```
+
+## Verification checklist
+
+- [ ] `bunx engram-openbot` starts and answers MCP with `serverInfo: engram 3.9.0`.
+- [ ] An agent with **Memory → Off** saves a fact and another agent recalls it.
+- [ ] In OpenBot you see the **Engram** app installed from the Marketplace listing.
+
 ## Submitting the listing upstream
 
 The catalog lives in `openbot-hub/openbot` under `marketplace/plugin-catalog/`. To add or refresh
