@@ -17,6 +17,7 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
+  id-token: write
 
 jobs:
   release-pr:
@@ -26,12 +27,38 @@ jobs:
         with:
           fetch-depth: 0
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun install --frozen-lockfile
+
       - uses: cutver/setup@v1
         with:
           plugins: true
 
+      - run: cutver plugin restore
+
+      - run: cutver doctor --check-changelog --check-notes
+
+      - run: bun check
+
+      - run: bun test
+
+      - name: Attest verify gate
+        run: >
+          cutver gate attest verify
+          --commit "${{ github.sha }}"
+          --conclusion success
+          --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          --json
+
       - id: release_pr
         uses: cutver/release-pr@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           dry-run: ${{ inputs.dry_run || false }}

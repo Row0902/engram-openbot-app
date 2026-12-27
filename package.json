@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "OpenBot MCP app launcher for Engram: resolves the pinned Engram binary, verifies it, and runs its stdio MCP server.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Row0902/engram-openbot-app.git"
+  },
   "type": "module",
   "bin": {
     "engram-openbot": "./src/cli.ts"

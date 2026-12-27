@@ -44,9 +44,13 @@ fixtures are built in memory, and every test that writes uses its own `mkdtemp` 
 ## Release
 
 Pinned Engram version changes are a one-line edit in `src/download.ts` plus the pin assertion in
-`test/plugin-listing.test.ts`. Package releases run either through the rolling Release PR workflow
-(`.github/workflows/release-pr.yml`, branch `cutver/release-main`, powered by `cutver/release-pr@v1`)
-or locally with Cutver in two phases:
+`test/plugin-listing.test.ts`. `cutver.toml` runs `[preflight]` (`bun check`, `bun test`,
+`npm pack --dry-run`), `[hooks]` (`post_bump` surface and line-limit tests), `[release_notes]`
+(`since = "v0.2.0"`), the `verify` gate under `[gates]`, the `github-publish` WASM plugin on
+`on_post_release`, and npm publishing via Trusted Publishing (OIDC)
+(`npm publish --access public --provenance`). Package releases run either through the rolling
+Release PR workflow (`.github/workflows/release-pr.yml`, branch `cutver/release-main`, powered by
+`cutver/release-pr@v1`) or locally with Cutver in two phases:
 
 ```bash
 cutver release bump --defer-publish
