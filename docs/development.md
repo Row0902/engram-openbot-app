@@ -34,6 +34,9 @@ fixtures are built in memory, and every test that writes uses its own `mkdtemp` 
 | `test/binary.test.ts` | resolution order, cache, download, checksum failure |
 | `test/write-atomically.test.ts` | temp-file install and peer-installed binary acceptance |
 | `test/invocation.test.ts` | default args, tools flag, project default |
+| `test/setup-options.test.ts` | setup CLI flags, env defaults, invalid-arg errors |
+| `test/mcp-probe.test.ts` | JSON-RPC initialize request/response parsing and stdio probe |
+| `test/setup.test.ts` | setup orchestration, report formatting, CLI JSON dispatch |
 | `test/limits.test.ts` | line limits for source, tests and pages |
 | `test/package-surface.test.ts` | published files, bin, ESM, no runtime deps |
 | `test/plugin-listing.test.ts` | listing fields against OpenBot's validation rules |

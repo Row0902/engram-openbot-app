@@ -67,6 +67,7 @@ irreversible scan found: `src/download.ts` (network reads), `src/binary.ts` (wri
 
 ### 1. Promised surfaces
 - CLI: `engram-openbot [engram args...]` runs `engram mcp` with the given arguments, appending `--tools=agent` when no `--tools=` argument is given.
+- Setup CLI: `engram-openbot setup [--json] [--profile=agent|core] [--project=<name>]` verifies Bun, resolves/verifies the pinned Engram binary, probes MCP `initialize`, and prints the OpenBot MCP config without modifying OpenBot.
 - Environment read: `ENGRAM_BIN`, `ENGRAM_VERSION`, `ENGRAM_CACHE_DIR`, `ENGRAM_PROJECT`, and the full inherited environment. `ENGRAM_PROJECT` defaults to `openbot` only when neither the variable nor a `--project` argument is set.
 - Process surface: stdio inherited, signals forwarded, exit code equals the child's.
 - Listing: `marketplace/plugin-catalog/plugins/engram/plugin.json`, valid against OpenBot's `validatePlugin`; the app entry launches `bunx engram-openbot`.
@@ -85,7 +86,7 @@ irreversible scan found: `src/download.ts` (network reads), `src/binary.ts` (wri
 
 - `tsconfig.json` stays strict: `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `verbatimModuleSyntax`, `erasableSyntaxOnly`. Weakening any of these is a contract change.
 - Every boundary value enters as `unknown` or as a checked shape: `process.argv`, `process.env`, HTTP bodies, archive bytes, and JSON files are parsed by one function per boundary.
-- Errors are `Error` subclasses with a stable `code` from the table in `src/`: `ENGRAM_UNSUPPORTED_PLATFORM`, `ENGRAM_CHECKSUM_MISMATCH`, `ENGRAM_CHECKSUM_MISSING`, `ENGRAM_ARCHIVE_FORMAT`, `ENGRAM_DOWNLOAD_FAILED`. Tests assert the code, never the message.
+- Errors are `Error` subclasses with a stable `code` from the table in `src/`: `ENGRAM_UNSUPPORTED_PLATFORM`, `ENGRAM_CHECKSUM_MISMATCH`, `ENGRAM_CHECKSUM_MISSING`, `ENGRAM_ARCHIVE_FORMAT`, `ENGRAM_DOWNLOAD_FAILED`, `ENGRAM_SETUP_INVALID_ARG`. Tests assert the code, never the message.
 - `any` is banned; `as` is not used outside the narrow string narrowing already written. `@ts-ignore` is banned; `@ts-expect-error` needs a description.
 - Every user-facing error answers: what failed, which file or URL, and what the reader can do next.
 
